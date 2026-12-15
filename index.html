@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amnesia - Al Ghazali</title>
+<style>
+  body { background: #0a0a0f; margin: 0; overflow: hidden; font-family: 'Courier New', monospace; }
+  #top { padding: 12px 20px; color: #666; font-size: 12px; }
+  #codeBox { padding: 5px 25px 25px; font-size: 20px; line-height: 1.8; white-space: pre-wrap; }
+  .purple { color: #c792ea; }
+  .blue { color: #82aaff; }
+  .yellow { color: #ffcb6b; }
+  .pink { color: #f0719b; }
+  .green { color: #c3e88d; }
+  .orange { color: #f78c6c; }
+  .white { color: #d6deeb; }
+  .grey { color: #697098; }
+  .cursor { display: inline-block; width: 10px; background: white; animation: blink 0.8s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  #playBtn { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #ffcb6b; color: black; border: none; padding: 14px 35px; border-radius: 30px; font-size: 16px; font-weight: bold; cursor: pointer; z-index: 10; }
+</style>
+</head>
+<body>
+<div id="top">amnesia.ts — AL GHAZALI</div>
+<div id="codeBox"></div>
+<audio id="audio" src="amnesia.mp3"></audio>
+<button id="playBtn" onclick="mulai()">▶️ PLAY</button>
+<script>
+const box = document.getElementById('codeBox');
+const audio = document.getElementById('audio');
+const lines = [
+  `<span class="purple">export function</span> <span class="blue">amnesia</span><span class="white">(</span><span class="yellow">kau</span><span class="white">) {</span>`,
+  `<span class="white">  </span><span class="grey">// Verse 1 - tak percaya ini telah terjadi</span>`,
+  `<span class="white">  </span><span class="yellow">kau</span><span class="white">.</span><span class="blue">tersenyumMesra</span><span class="white">();</span>`,
+  `<span class="white">  </span><span class="yellow">kau</span><span class="white">.</span><span class="blue">genggam</span><span class="white">(</span><span class="yellow">tangannya</span><span class="white">);</span>`,
+  `<span class="white">  </span><span class="grey">// siapakah dia? bukankah aku masih kekasihmu?</span>`,
+  `<span class="white">  </span><span class="yellow">aku</span><span class="white">.</span><span class="blue">hampiri</span><span class="white">();</span>`,
+  `<span class="white">  </span><span class="yellow">kau</span><span class="white">.</span><span class="blue">gugup</span><span class="white">();</span>`,
+  `<span class="white">  </span><span class="yellow">kau</span><span class="white">.</span><span class="blue">mengelak</span><span class="white">(</span><span class="green">"tak kenaliku"</span><span class="white">);</span>`,
+  `<span class="white">  </span><span class="grey">// mestinya ku marah, malah ku terlihat bersalah</span>`,
+  `<span class="white">  </span><span class="purple">for</span> <span class="white">(</span><span class="purple">let</span> <span class="yellow">i</span> <span class="white">=</span> <span class="orange">0</span><span class="white">;</span> <span class="yellow">i</span> <span class="white">&lt;</span> <span class="orange">5</span><span class="white">;</span> <span class="yellow">i</span><span class="white">++) {</span>`,
+  `<span class="white">    </span><span class="grey">// Chorus - apa kau amnesia?</span>`,
+  `<span class="white">    </span><span class="yellow">kau</span><span class="white">.</span><span class="blue">kerutkanKening</span><span class="white">();</span>`,
+  `<span class="white">    </span><span class="yellow">kau</span><span class="white">.</span><span class="blue">gelengKepala</span><span class="white">();</span>`,
+  `<span class="white">    </span><span class="yellow">kau</span><span class="white">.</span><span class="blue">berlagakMengingat</span><span class="white">();</span>`,
+  `<span class="white">    </span><span class="purple">if</span> <span class="white">(</span><span class="yellow">takKunjungIngat</span><span class="white">) </span><span class="purple">continue</span><span class="white">;</span>`,
+  `<span class="white">  }</span>`,
+  `<span class="white">  </span><span class="yellow">kau</span><span class="white">.</span><span class="blue">akanIngat</span><span class="white">(</span><span class="green">"ini selamanya"</span><span class="white">);</span>`,
+  `<span class="white">}</span>`,
+];
+let idx = 0;
+let charIdx = 0;
+function ketik() {
+  if (idx >= lines.length) return;
+  let temp = document.createElement('div');
+  temp.innerHTML = lines[idx];
+  let plain = temp.textContent;
+  if (charIdx <= plain.length) {
+    let html = lines.slice(0, idx).join('<br>');
+    if (idx > 0) html += '<br>';
+    let pct = charIdx / plain.length;
+    html += lines[idx].slice(0, Math.floor(lines[idx].length * pct)) + '<span class="cursor">&nbsp;</span>';
+    box.innerHTML = html;
+    charIdx++;
+    setTimeout(ketik, 28);
+  } else {
+    idx++;
+    charIdx = 0;
+    setTimeout(ketik, 500);
+  }
+}
+function mulai() {
+  audio.play();
+  document.getElementById('playBtn').style.display = 'none';
+  ketik();
+}
+</script>
+</body>
+</html>
