@@ -63,11 +63,11 @@ function ketik() {
     html += lines[idx].slice(0, Math.floor(lines[idx].length * pct)) + '<span class="cursor">&nbsp;</span>';
     box.innerHTML = html;
     charIdx++;
-    setTimeout(ketik, 28);
+    setTimeout(ketik, 70);
   } else {
     idx++;
     charIdx = 0;
-    setTimeout(ketik, 500);
+    setTimeout(ketik, 900);
   }
 }
 function mulai() {
